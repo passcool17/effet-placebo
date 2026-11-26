@@ -198,3 +198,13 @@ summary span .tag { margin-left: var(--s2); }
 @media (min-width: 40rem) { .duo { grid-template-columns: 1fr 1fr; } .kcards { grid-template-columns: 1fr; } }
 .card-t .chip-read { background: var(--good-bg); color: var(--good); } .card-t .chip-fav { background: var(--tint2); color: var(--accent); }
 .card-t .card-meta { display: flex; }
+
+.music-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent-solid); border-radius: var(--r); padding: var(--s4); margin: var(--s4) 0; display: grid; gap: var(--s3); }
+.music-card h2 { font-size: 1.15rem; margin: 0; }
+.mu-row { display: flex; align-items: center; gap: var(--s3); }
+#mu-play { min-width: 5.5rem; flex: 0 0 auto; }
+.mu-meta { min-width: 0; }
+.mu-title { margin: 0; font-weight: 700; }
+.mu-by { margin: 0; color: var(--muted); font-size: .95rem; }
+.mu-err { margin: 0; color: var(--bad); }
+.music-card > a.btn { justify-self: start; }

@@ -25,6 +25,17 @@ ok((await page.locator('.rappel').innerText()).includes('ne remplace pas'), 'rap
 ok((await page.locator('.rappel').innerText()).includes('N’arrêtez ni'), 'rappel : ne jamais arrêter un traitement sans médecin');
 ok((await page.locator('#pg-count').innerText()).startsWith('0 section sur 8'), 'progression : 0 section sur 8 au départ');
 
+ok(await page.locator('#mu-play').count() === 1, 'accueil : bouton Lire de la chanson');
+ok((await page.locator('.music-card .mu-title').innerText()) === 'Placebo Power', 'titre Placebo Power');
+ok((await page.getAttribute('#mu-suno', 'href')) === 'https://suno.com/s/Nbjpkoz0MqpQQM98', 'lien Ouvrir sur Suno');
+ok(await page.locator('audio').count() === 0, 'pas d’élément audio avant le toucher');
+await page.click('#mu-play');
+await page.waitForFunction(() => { const a = document.querySelector('audio'); return a && a.src.includes('6110c310-4c9e-464a-9a6c-af4a01d70547') && !a.paused; }, null, { timeout: 20000 });
+ok(true, 'lecture : l’audio public démarre après le toucher');
+await page.click('#mu-play');
+await page.waitForFunction(() => { const a = document.querySelector('audio'); return a && a.paused; }, null, { timeout: 8000 });
+ok(true, 'pause');
+
 // 2. chaque section
 const ids = await page.$$eval('ol.cards .card', (a) => a.map((x) => x.getAttribute('href').split('/').pop()));
 const srcIds = await page.evaluate(async () => (await import('./js/sources.js')).SOURCES.map((s) => s.id));

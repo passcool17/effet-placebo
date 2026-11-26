@@ -6,7 +6,7 @@ Application web mobile (PWA) en français, éducative et approfondie, sur l’ef
 
 ## État
 
-Version **1.0.1** (26 nov. 2026). HTML, CSS et JavaScript simples, sans étape de build, sans image externe (illustrations en SVG dessinées pour l’app). Pensée pour le Samsung Galaxy S20 FE (412×915), installable, fonctionne hors ligne après la première visite. Mode sombre automatique. En 1.0.1 : retrait de la revue Cochrane ; ajout de l’étymologie, des récepteurs μ (Zubieta 2005), du 35 % de Beecher et de sa critique (Kienle et Kiene 1997), et précisions sur la sérotonine et la voie rACC → pont → cervelet.
+Version **1.1.0** (26 nov. 2026). HTML, CSS et JavaScript simples, sans étape de build, sans image externe (illustrations en SVG dessinées pour l’app). Pensée pour le Samsung Galaxy S20 FE (412×915), installable, fonctionne hors ligne après la première visite. Mode sombre automatique. En 1.1.0 : chanson de l’app *Placebo Power* (PassCool, Suno), lecteur Lire / Pause sur l’accueil, sans lecture automatique, fichier public en flux depuis le CDN (pas dans le cache du service worker). En 1.0.1 : retrait de la revue Cochrane ; ajout de l’étymologie, des récepteurs μ (Zubieta 2005), du 35 % de Beecher et de sa critique (Kienle et Kiene 1997), et précisions sur la sérotonine et la voie rACC → pont → cervelet.
 
 ## Fonctions
 
@@ -16,6 +16,7 @@ Version **1.0.1** (26 nov. 2026). HTML, CSS et JavaScript simples, sans étape d
 - **Lexique** de 38 termes (naloxone, SMD, rACC, VEMS…). Dans les sections, la première occurrence de chaque terme est soulignée et ouvre sa définition (zone tactile de 44 px minimum, sans chevauchement : interligne de 3 rem sur les phrases qui en contiennent, vérifié par `elementFromPoint`).
 - **Quiz** de 12 questions avec explication et sources après chaque réponse. Seul le meilleur score est gardé.
 - **Page Sources** : tableau de 42 références (titre, auteurs et revue, année, type, sections qui l’utilisent, lien cliquable). Cartes empilées à 412 px, vrai tableau sur grand écran. Les sections liées sont calculées à partir des citations réelles.
+- **Chanson** : *Placebo Power* (PassCool), [sur Suno](https://suno.com/s/Nbjpkoz0MqpQQM98). Sur l’accueil, un bouton Lire / Pause et un lien « Ouvrir sur Suno ». Pas de lecture automatique, rien n’est chargé avant le premier toucher (`preload="none"`), y compris en mode données réduites. L’audio vient de `https://cdn1.suno.ai/6110c310-4c9e-464a-9a6c-af4a01d70547.mp4` (fichier public, CORS `*`) ; il n’est pas dans le cache du service worker.
 - PWA : manifeste (`start_url` `./?source=pwa`, `standalone`), icônes 192, 512 et maskable, service worker versionné (`VERSION` dans `js/app.js` **et** `sw.js`), hors ligne.
 
 ## Fichiers

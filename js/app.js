@@ -4,7 +4,7 @@ import { LEXIQUE } from './lexique.js';
 import { QUIZ } from './quiz.js';
 import { art } from './art.js';
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const main = $('#main');
 const srcIndex = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
@@ -171,6 +171,76 @@ function sectionCard(s, i) {
     h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')));
 }
 
+const CHANSON = {
+  titre: 'Placebo Power',
+  artiste: 'PassCool',
+  audio: 'https://cdn1.suno.ai/6110c310-4c9e-464a-9a6c-af4a01d70547.mp4',
+  suno: 'https://suno.com/s/Nbjpkoz0MqpQQM98',
+  duree: 184.92,
+};
+let muAudio = null;
+let muPlaying = false;
+
+function muMajBouton() {
+  const btn = $('#mu-play');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(muPlaying));
+  btn.setAttribute('aria-label', `${muPlaying ? 'Pause' : 'Lire'} « ${CHANSON.titre} »`);
+  btn.textContent = muPlaying ? 'Pause' : 'Lire';
+  const live = $('#mu-live');
+  if (live) live.textContent = muPlaying ? `Lecture : ${CHANSON.titre}` : '';
+}
+
+function muEnsure() {
+  if (muAudio) return muAudio;
+  muAudio = new Audio();
+  muAudio.id = 'mu-audio';
+  muAudio.preload = 'none';
+  muAudio.setAttribute('aria-hidden', 'true');
+  document.body.append(muAudio);
+  muAudio.addEventListener('play', () => { muPlaying = true; muMajBouton(); });
+  muAudio.addEventListener('playing', () => { muPlaying = true; muMajBouton(); });
+  muAudio.addEventListener('pause', () => { muPlaying = false; muMajBouton(); });
+  muAudio.addEventListener('ended', () => { muPlaying = false; muMajBouton(); });
+  muAudio.addEventListener('emptied', () => { muPlaying = false; muMajBouton(); });
+  muAudio.addEventListener('error', () => {
+    muPlaying = false;
+    muMajBouton();
+    const err = $('#mu-err');
+    if (!err) return;
+    err.hidden = false;
+    err.replaceChildren(document.createTextNode('La chanson n’a pas pu démarrer. Vous pouvez l’écouter sur Suno.'));
+  });
+  return muAudio;
+}
+
+function muToggle() {
+  const a = muEnsure();
+  if (!a.paused) { a.pause(); return; }
+  if (a.src !== CHANSON.audio) a.src = CHANSON.audio;
+  const p = a.play();
+  if (p && p.catch) p.catch(() => { muPlaying = false; muMajBouton(); });
+}
+
+function muPause() { if (muAudio && !muAudio.paused) muAudio.pause(); }
+
+function musicCard() {
+  const box = h('section', { class: 'music-card', 'aria-labelledby': 'mu-t' },
+    h('h2', { id: 'mu-t' }, 'La chanson de l’app'),
+    h('div', { class: 'mu-row' },
+      h('button', { type: 'button', class: 'btn', id: 'mu-play', 'aria-pressed': 'false', 'aria-label': `Lire « ${CHANSON.titre} »`, onclick: muToggle }, 'Lire'),
+      h('div', { class: 'mu-meta' },
+        h('p', { class: 'mu-title' }, CHANSON.titre),
+        h('p', { class: 'mu-by' }, `${CHANSON.artiste}, sur Suno`))),
+    h('p', { class: 'vh', id: 'mu-live', 'aria-live': 'polite' }),
+    h('p', { class: 'mu-err', id: 'mu-err', hidden: true }),
+    externalLink(CHANSON.suno, 'Ouvrir sur Suno', 'btn ghost'));
+  const a = box.querySelector('a.btn');
+  if (a) a.id = 'mu-suno';
+  queueMicrotask(muMajBouton);
+  return box;
+}
+
 function homeView() {
   const form = h('form', { class: 'search-form', role: 'search', onsubmit: (e) => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); location.hash = `#/recherche${q ? '?q=' + encodeURIComponent(q) : ''}`; } },
     h('label', { for: 'hq', class: 'vh' }, 'Rechercher dans les sections'),
@@ -185,7 +255,7 @@ function homeView() {
   view('', figure('hero'),
     h('header', { class: 'page-head home-head' }, h('p', { class: 'eyebrow' }, 'Un guide éducatif'), h('h1', { id: 'h1', tabindex: '-1' }, 'L’effet placebo : ce que dit la science'),
       h('p', { class: 'lead' }, 'Un phénomène réel du cerveau et du corps, pas « juste dans la tête ». Huit sections courtes, avec leurs sources, pour comprendre ce qu’il peut faire et ce qu’il ne peut pas faire.')),
-    disclaimer(true), progressCard(), form,
+    disclaimer(true), progressCard(), musicCard(), form,
     h('h2', { class: 'sec-title' }, `Les ${SECTIONS.length} sections`), list, ...favBlock,
     h('h2', { class: 'sec-title' }, 'Pour aller plus loin'), extras, footer());
 }
@@ -418,6 +488,7 @@ function route(first) {
   const params = new URLSearchParams(query);
   const [a, b] = parts;
   sectionIO?.disconnect();
+  if (a) muPause();
   if (!a) { setTab('accueil'); homeView(); }
   else if (a === 'section') { setTab('accueil'); sectionView(b); }
   else if (a === 'recherche') { setTab('recherche'); searchView(params.get('q') || ''); }
