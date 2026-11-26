@@ -157,6 +157,21 @@ ok(ext.length === srcIds.length, 'sources : un lien cliquable par ligne');
 const secLinks = await page.$$eval('.src-table .sec-chips a', (a) => a.length);
 ok(secLinks >= 40, `sources : ${secLinks} liens vers des sections`);
 
+// 7b. pas d’astérisques bruts (*italique* / **gras**) dans les pages rendues
+{
+  const routes = ['', ...ids.map((id) => `#/section/${id}`), '#/lexique', '#/quiz', '#/sources', '#/recherche?q=placebo'];
+  for (const r of routes) {
+    await go(r);
+    await page.$$eval('details', (ds) => ds.forEach((d) => { d.open = true; }));
+    const leftover = await page.$eval('#main', (el) => {
+      const t = el.innerText;
+      const i = t.indexOf('*');
+      return i < 0 ? '' : t.slice(Math.max(0, i - 24), i + 24).replace(/\s+/g, ' ');
+    });
+    ok(!leftover, `${r || 'accueil'} : pas d’astérisque brut` + (leftover ? ` (« ${leftover} »)` : ''));
+  }
+}
+
 // 8. cibles tactiles >= 44 px
 const small = [];
 for (const [route, sel] of [['', '.btn,.card,.tile,.tabs a,.brand,input[type=search]'], ['#/section/mecanismes', '.btn,.src-chips a,.crumb a,.tabs a,button.gloss,a.cite,summary'], ['#/section/preuves', 'summary,.btn'], ['#/sources', '.sec-chips a,.src-table a.url,.c-t a'], ['#/recherche?q=douleur', '.hit']]) {

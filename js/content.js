@@ -1,4 +1,4 @@
-// Contenu des 8 sections. Balisage : **gras**. Les termes du lexique sont liés automatiquement
+// Contenu des 8 sections. Balisage : **gras**, *italique*. Les termes du lexique sont liés automatiquement
 // (première occurrence par section). `s` = identifiants de js/sources.js cités pour le bloc.
 // Blocs : h (sous-titre), p, ul, note, cards, duo, stats, regions, domaines, faq, srcmain.
 export const RAPPEL = 'Cette section informe, elle ne remplace pas l’avis d’un médecin. N’arrêtez ni ne changez jamais un traitement sans en parler à un professionnel de santé.';

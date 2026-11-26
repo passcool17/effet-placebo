@@ -53,10 +53,22 @@ function linkTerms(text, seen) {
   if (last < text.length) out.push(text.slice(last));
   return out;
 }
+function markItalic(text, seen) {
+  const out = [];
+  const re = /\*([^*]+)\*/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(...linkTerms(text.slice(last, m.index), seen));
+    out.push(h('em', null, ...linkTerms(m[1], seen)));
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(...linkTerms(text.slice(last), seen));
+  return out;
+}
 function rich(text, seen) {
   const frag = document.createDocumentFragment();
   text.split('**').forEach((part, i) => {
-    const nodes = linkTerms(part, seen);
+    const nodes = markItalic(part, seen);
     if (i % 2) frag.append(h('strong', null, ...nodes)); else frag.append(...nodes);
   });
   return frag;
@@ -334,7 +346,7 @@ function buildIndex() {
     if (b.t === 'stats') return [b.items.map((c) => `${c.n} ${c.l}`).join(' · ')];
     return [];
   };
-  const clean = (t) => t.replace(/\*\*/g, '');
+  const clean = (t) => t.replace(/\*+/g, '');
   for (const s of SECTIONS) {
     let head = '';
     for (const b of s.blocs) {
