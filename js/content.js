@@ -15,6 +15,7 @@ export const SECTIONS = [
     blocs: [
       { t: 'h', x: 'Qu’est-ce qu’un placebo ?' },
       { t: 'p', x: 'Un **placebo** est une intervention qui ne contient rien d’actif contre la maladie traitée. Les exemples classiques : une pilule de sucre, une injection d’eau salée, un rituel de soin.', s: ['statp'] },
+      { t: 'p', x: 'Le mot vient du latin **placebo**, « je plairai » (futur de *placere*, « plaire »). Il ouvre une antienne des vêpres de l’Office des morts : *Placebo Domino in regione vivorum* (« Je plairai au Seigneur dans la terre des vivants »), verset 9 du psaume 116 (psaume 114 de la Vulgate). Les dictionnaires français (CNRTL), anglais (Merriam-Webster, Etymonline) et italien (Treccani : « io piacerò ») s’accordent sur ce sens. Au Moyen Âge, l’office a pris ce nom ; le mot a ensuite désigné la flatterie, puis, en anglais dès 1785, un remède donné plus pour plaire que pour guérir. Nuance : l’hébreu du psaume dit plutôt « je marcherai devant le Seigneur » ; c’est la version latine qui a donné « je plairai ».', s: ['cnrtl', 'etymon', 'mw', 'treccani'] },
       { t: 'p', x: 'Les médecins s’en servent surtout dans les essais cliniques. Un groupe reçoit le médicament à tester, l’autre un placebo. Si le premier va nettement mieux que le second, le médicament a un effet propre.', s: ['clevep', 'harvard'] },
       { t: 'h', x: 'Qu’est-ce que l’effet placebo ?' },
       { t: 'p', x: 'L’**effet placebo**, c’est le bénéfice qui vient du contexte dans lequel le traitement est donné, et non de la substance elle-même. Il passe par l’apprentissage, les attentes et la relation avec les soignants.', s: ['wager15'] },
@@ -28,7 +29,7 @@ export const SECTIONS = [
         '**Pas de la simulation.** La personne ressent réellement le soulagement. L’imagerie cérébrale montre une activité plus faible dans des régions sensibles à la douleur.',
         '**Pas de la naïveté.** Des placebos donnés honnêtement, en disant que ce sont des placebos, ont aussi montré des effets (voir « Placebos ouverts »).',
         '**Pas toute amélioration d’un groupe placebo.** Dans un essai, une partie de l’amélioration vient de l’évolution naturelle de la maladie ou de la régression vers la moyenne. Pour isoler l’effet placebo, il faut un groupe sans traitement.',
-      ], s: ['wager04', 'kap10', 'hrob', 'frisaldi'] },
+      ], s: ['wager04', 'kap10', 'frisaldi'] },
     ],
   },
   {
@@ -88,8 +89,9 @@ export const SECTIONS = [
         { n: '21 %', l: 'd’amélioration ressentie sans aucune intervention' },
       ], s: ['wechsler'] },
       { t: 'p', x: 'Le médicament a bien amélioré le **VEMS**, la mesure objective du souffle. Les placebos, non. Mais pour le ressenti, placebo, acupuncture factice et médicament (50 %) se valaient, et tous trois battaient « rien ». Les auteurs en tirent une leçon : les placebos peuvent avoir des effets cliniquement significatifs sur le ressenti, mais les auto-évaluations peuvent être trompeuses.', s: ['wechsler'] },
-      { t: 'h', x: 'Que dit la plus grande revue ?' },
-      { t: 'p', x: 'La revue Cochrane de 2010 a inclus 234 essais (202 avec des données exploitables) couvrant 60 situations médicales. Sa conclusion : **pas d’effet important du placebo en général**. Dans certaines situations, il peut influencer ce que les patients rapportent, surtout la douleur et les nausées. Les auteurs précisent qu’il est difficile de distinguer un vrai effet placebo d’un biais dans la façon dont les patients rapportent leurs symptômes.', s: ['hrob'] },
+      { t: 'h', x: 'Le chiffre de 35 %, et sa critique' },
+      { t: 'p', x: 'En 1955, Henry K. Beecher a publié dans le JAMA un article devenu célèbre, *The Powerful Placebo*. Il y affirmait que, dans 15 essais portant sur diverses maladies, **35 % de 1 082 patients** avaient été soulagés de façon satisfaisante par un placebo seul. Ce chiffre a beaucoup circulé, parfois transformé à tort en « le placebo explique 35 % de l’effet de tout médicament ».', s: ['beecher'] },
+      { t: 'p', x: 'En 1997, deux chercheurs allemands, Gunver S. Kienle et Helmut Kiene, ont relu ces 15 essais. Selon eux, les améliorations observées pouvaient s’expliquer autrement : évolution naturelle, fluctuation des symptômes, régression vers la moyenne, autres traitements, biais de mesure ou citations inexactes. Ils n’y ont pas trouvé de preuve d’un effet placebo au sens strict — un changement qui n’aurait pas eu lieu sans le placebo. Le 35 % n’est donc pas un taux universel de « réussite » du placebo.', s: ['kienle'] },
       { t: 'note', x: '**Prudence.** Se sentir mieux grâce à un placebo ne prouve pas que la maladie a changé. Cela ne justifie jamais d’arrêter ou de retarder un traitement efficace. En cas de doute, parlez-en à un médecin.', s: ['harvard'] },
     ],
   },
@@ -97,7 +99,7 @@ export const SECTIONS = [
     id: 'mecanismes', titre: 'Mécanismes dans le cerveau', court: 'Opioïdes, dopamine, circuits de la douleur, apprentissage et attentes.', duree: '8 min',
     retenir: [
       'Plusieurs systèmes agissent ensemble : il n’existe pas un seul « interrupteur placebo ».',
-      'Opioïdes : la naloxone peut annuler l’analgésie placebo (Levine, 1978).',
+      'Opioïdes : la naloxone peut annuler l’analgésie placebo (Levine, 1978). La TEP montre une activation des récepteurs μ, les mêmes que ceux de la morphine (Zubieta, 2005).',
       'Dopamine : libération mesurée par TEP chez des patients parkinsoniens (2001).',
       'Imagerie : une méta-analyse de 603 personnes (Nature Communications, 2021) trouve de petits effets, dans de nombreuses régions.',
       'Conditionnement et attentes se combinent. D’autres voies (cannabinoïdes, sérotonine, cervelet) sont étudiées.',
@@ -107,6 +109,7 @@ export const SECTIONS = [
       { t: 'h', x: '1. Le système opioïde endogène' },
       { t: 'p', x: 'Le corps fabrique ses propres antidouleurs : les **endorphines**, ou opioïdes endogènes. La question de 1978 était simple : le soulagement par placebo passe-t-il par elles ?', s: ['wager15'] },
       { t: 'p', x: '**L’expérience de Levine, Gordon et Fields (1978).** Des patients venaient de se faire retirer des dents de sagesse. Trois et quatre heures après l’opération, ils recevaient de la naloxone ou un placebo, en double aveugle. Ceux qui recevaient la naloxone rapportaient plus de douleur. Cette hausse s’expliquait entièrement par l’effet sur les patients qui répondaient au placebo.', s: ['levine'] },
+      { t: 'p', x: 'Ces opioïdes du corps agissent sur les **récepteurs μ-opioïdes**, les mêmes que ceux sur lesquels agit principalement la morphine. En 2005, Zubieta et ses collègues l’ont montré directement chez l’humain, par TEP avec le [¹¹C]carfentanil, un traceur sélectif de ces récepteurs : l’attente d’un soulagement activait la transmission μ-opioïde dans le cortex cingulaire antérieur, le cortex préfrontal dorsolatéral, l’insula et le noyau accumbens, en parallèle d’une baisse de la douleur rapportée. Nuance : toute l’analgésie placebo n’est pas opioïde ; un conditionnement avec un anti-inflammatoire non opioïde n’est pas bloqué par la naloxone.', s: ['zubieta', 'amanzio99'] },
       { t: 'p', x: 'Plus tard, l’IRM a montré que la naloxone réduit les effets placebo sur le comportement et sur le cerveau, et qu’elle supprime le lien entre le cortex cingulaire antérieur rostral (rACC) et la substance grise périaqueducale, un maillon du contrôle descendant de la douleur. Une étude de TEP avait déjà vu le rACC s’activer avec un antalgique opioïde comme avec un placebo.', s: ['eippert', 'petrovic'] },
       { t: 'h', x: '2. Dopamine et circuits de la récompense' },
       { t: 'p', x: 'La **dopamine** est liée à l’anticipation d’une récompense ou d’une amélioration. Dans la maladie de **Parkinson**, le système à dopamine de la voie nigrostriée est abîmé.', s: ['wager15', 'fuente'] },
@@ -131,9 +134,9 @@ export const SECTIONS = [
       { t: 'h', x: '5. Autres voies' },
       { t: 'cards', items: [
         { k: 'Endocannabinoïdes', x: 'Un bloqueur des récepteurs CB1 (le rimonabant) a bloqué l’analgésie placebo « non opioïde », sans effet sur la réponse opioïde. Le système cannabinoïde du corps joue donc un rôle dans certains cas.', s: ['bene11'] },
-        { k: 'Sérotonine', x: 'Rôle plausible, mais peu démontré chez l’humain pour le placebo. La sérotonine participe aux voies descendantes de modulation de la douleur. Des variantes de gènes de la voie sérotoninergique ont été associées à la réponse placebo dans certaines études, mais les auteurs la considèrent comme « un candidat potentiel » seulement.', s: ['wager15', 'colag'] },
+        { k: 'Sérotonine', x: 'Rôle plausible, encore considéré comme une piste. La sérotonine participe aux voies descendantes de modulation de la douleur. Chez 25 patients avec une anxiété sociale, une réponse au placebo s’accompagnait d’une baisse d’activité de l’amygdale, surtout chez les personnes portant certaines variantes des gènes 5-HTTLPR et TPH2. D’autres travaux ont cherché des associations avec cette voie. Les échantillons restent souvent petits, et une revue de 2015 parle encore de « candidat potentiel ».', s: ['furmark', 'colag', 'wager15'] },
         { k: 'Cholécystokinine (CCK)', x: 'Ce messager du cerveau agit à l’opposé : il limite l’analgésie placebo et favorise l’hyperalgésie nocebo.', s: ['colag'] },
-        { k: 'Cortex cingulaire → pont → cervelet', x: 'En 2024, une étude chez la souris a montré que des neurones du rACC qui se projettent vers le noyau pontique portent l’analgésie par attente. Les inhiber supprime l’effet ; les activer soulage sans conditionnement. Chez l’humain, l’IRM montre aussi des changements d’activité du cervelet, mais cette voie précise reste à confirmer.', s: ['chen', 'zunh'] },
+        { k: 'Cortex cingulaire → pont → cervelet', x: 'En 2024, une étude chez la souris a montré que des neurones du rACC qui se projettent vers le noyau pontique portent l’analgésie par attente. Les inhiber supprime l’effet ; les activer soulage sans conditionnement. Chez l’humain, le cervelet participe : la méta-analyse d’IRM de 2021 y trouve des réductions d’activité, et, après un infarctus du cervelet, l’analgésie placebo était plus faible que chez des témoins (30 patients contre 30 témoins : −1,0 contre −1,8 point sur 10). En revanche, la voie causale précise rACC → noyau pontique → cervelet n’a pas encore été tracée chez l’humain.', s: ['chen', 'zunh', 'ruscheweyh'] },
       ] },
       { t: 'note', x: '**À retenir.** Le placebo n’est pas un seul mécanisme. Selon le symptôme, la personne et le contexte, il fait intervenir les opioïdes, la dopamine, les cannabinoïdes, des régions de contrôle du cerveau, l’apprentissage et les attentes. Selon une revue de 2005, les événements mentaux provoqués par un placebo peuvent activer des mécanismes semblables à ceux des médicaments.', s: ['wager15', 'schedl', 'colloca05'] },
     ],
@@ -151,17 +154,18 @@ export const SECTIONS = [
       { t: 'domaines', items: [
         { nom: 'Douleur', tag: 'Le mieux étudié', x: [
           'Le placebo réduit l’activité de régions sensibles à la douleur à l’IRM, et ces changements correspondent à la douleur rapportée.',
-          'Mais l’effet varie : la revue Cochrane trouve un effet moyen petit sur la douleur (différence moyenne standardisée de −0,28), très variable d’un essai à l’autre. Quatre essais d’acupuncture factice d’un même groupe d’auteurs montraient de grands effets (−0,68), trois autres essais très peu (−0,13).',
-        ], s: ['wager04', 'hrob'] },
+          'L’effet n’est pas le même d’une étude à l’autre, ni d’une personne à l’autre. La méta-analyse d’imagerie de 2021 (603 volontaires sains) trouve des réductions petites mais étendues. Pour isoler un vrai effet placebo d’une amélioration spontanée, il faut un groupe sans traitement.',
+        ], s: ['wager04', 'zunh', 'frisaldi'] },
         { nom: 'Nausées et fatigue', tag: 'Petit effet, surtout cancer', x: [
-          'Harvard Health range la fatigue et les nausées dues aux traitements du cancer parmi les symptômes où le placebo agit le mieux. Dans la revue Cochrane, l’effet sur les nausées est petit mais constant (−0,25).',
+          'Harvard Health range la fatigue et les nausées dues aux traitements du cancer parmi les symptômes où le placebo agit le mieux.',
           'Pour la fatigue : un essai chez 74 personnes ayant fini leur traitement contre le cancer. Avec un placebo ouvert pendant 21 jours, elles rapportaient 29 % d’amélioration de la sévérité de la fatigue en plus, par rapport aux soins habituels. Réserve : les participants savaient qu’ils prenaient un placebo, et la mesure est subjective.',
-        ], s: ['harvard', 'hrob', 'hoen'] },
-        { nom: 'Dépression et anxiété', tag: 'Prudence', x: [
+        ], s: ['harvard', 'hoen'] },
+        { nom: 'Dépression et anxiété', tag: 'Imagerie', x: [
           'Chez des hommes hospitalisés pour dépression, une réponse au placebo s’accompagnait de changements du métabolisme cérébral (préfrontal, cingulaire…). Ces changements recoupaient ceux des répondeurs à la fluoxétine, qui montraient en plus des changements dans le tronc cérébral et le striatum.',
           'Chez 35 patients dépressifs, la baisse des symptômes sous placebo « actif » allait de pair avec une libération d’opioïdes cérébraux.',
-          'Réserve : la revue Cochrane ne trouve pas d’effet statistiquement significatif du placebo contre la dépression ou l’anxiété, avec de larges marges d’incertitude. Les antidépresseurs ne sont pas des placebos : ne les arrêtez jamais sans médecin.',
-        ], s: ['mayberg', 'pecina', 'hrob'] },
+          'Chez 25 patients avec une anxiété sociale, une réponse au placebo s’accompagnait d’une baisse d’activité de l’amygdale, surtout chez les personnes portant certaines variantes de gènes de la voie de la sérotonine (5-HTTLPR, TPH2). L’échantillon est petit : c’est une piste, pas une règle.',
+          'Ces travaux décrivent ce qui se passe dans le cerveau quand quelqu’un répond à un placebo. Ils ne veulent pas dire qu’un placebo remplace un antidépresseur ou un suivi. N’arrêtez jamais un traitement sans médecin.',
+        ], s: ['mayberg', 'pecina', 'furmark'] },
         { nom: 'Syndrome de l’intestin irritable (SII)', tag: 'Preuves en essais', x: [
           'Dans un essai sur 262 adultes, le « soulagement adéquat » après 3 semaines était de 28 % sur liste d’attente, 44 % avec un placebo (acupuncture factice) et 62 % quand le soignant ajoutait chaleur, attention et confiance.',
           'Le rituel du traitement et la relation de soin ont donc chacun un effet mesurable. Une analyse d’un sous-groupe a aussi lié la réponse à une variante du gène COMT (voir Limites).',
@@ -179,7 +183,7 @@ export const SECTIONS = [
           'Mais le VEMS, lui, n’augmente (+20 %) qu’avec le vrai médicament. Pour une crise d’asthme, un placebo ne protège pas les poumons.',
         ], s: ['wechsler'] },
       ] },
-      { t: 'note', x: '**Méfiez-vous des raccourcis.** « Le placebo marche à 30 %, ou à 50 % » est trompeur : cela dépend du symptôme, de la mesure, du comparateur et de la façon dont l’étude a été menée. La revue Cochrane le rappelle : les effets varient selon la manière dont les essais sont conduits et dont les patients sont informés.', s: ['hrob'] },
+      { t: 'note', x: '**Méfiez-vous des raccourcis.** « Le placebo marche à 35 %, ou à 50 % » est trompeur : cela dépend du symptôme, de la mesure, du comparateur et de la façon dont l’étude a été menée. Le 35 % de Beecher (1955) a d’ailleurs été critiqué : une partie de ce qui était attribué au placebo peut venir de l’évolution naturelle ou de la régression vers la moyenne.', s: ['beecher', 'kienle'] },
     ],
   },
   {
@@ -237,7 +241,7 @@ export const SECTIONS = [
     ],
     blocs: [
       { t: 'h', x: 'Des effets souvent modestes' },
-      { t: 'p', x: 'La revue Cochrane a trouvé, sur les résultats continus, un effet global petit (différence moyenne standardisée de −0,23) et une grande variabilité. À l’imagerie, la méta-analyse de 2021 trouve des effets cérébraux petits. Le placebo n’est ni nul, ni magique.', s: ['hrob', 'zunh'] },
+      { t: 'p', x: 'À l’imagerie, la méta-analyse de 2021 (603 personnes) trouve des effets cérébraux petits (g < 0,2) et une forte hétérogénéité entre études. Les effets cliniques, eux, varient selon le symptôme, la mesure et le plan de l’étude. Le placebo n’est ni nul, ni magique.', s: ['zunh', 'finniss'] },
       { t: 'h', x: 'Pourquoi on ne répond pas tous pareil' },
       { t: 'ul', i: [
         '**Le contexte et la relation.** Une relation soignante chaleureuse a augmenté le soulagement dans le côlon irritable (28 %, 44 %, 62 %).',
@@ -249,10 +253,10 @@ export const SECTIONS = [
       { t: 'h', x: 'Les limites des études' },
       { t: 'ul', i: [
         '**Volontaires sains.** Une partie des résultats vient de douleurs provoquées chez des volontaires sains. Ils peuvent ne pas se transposer aux patients.',
-        '**Mesures subjectives.** Les auto-évaluations peuvent être trompeuses ; la revue Cochrane souligne la difficulté de séparer un effet placebo d’un biais de déclaration.',
+        '**Mesures subjectives.** Les auto-évaluations peuvent être trompeuses : dans l’essai sur l’asthme, le ressenti s’améliorait avec le placebo, mais pas le souffle mesuré. Il est parfois difficile de séparer un effet placebo d’un biais de déclaration.',
         '**Essais ouverts.** Dans un essai de placebo ouvert, les participants savent ce qu’ils prennent, et le comparateur est l’absence de traitement.',
-        '**Évolution naturelle.** Des symptômes qui fluctuent peuvent s’améliorer sans traitement. Seuls des plans d’étude adaptés permettent de l’écarter.',
-      ], s: ['zunh', 'wechsler', 'hrob', 'vonw', 'frisaldi'] },
+        '**Évolution naturelle.** Des symptômes qui fluctuent peuvent s’améliorer sans traitement. Seuls des plans d’étude adaptés permettent de l’écarter. C’est l’une des critiques faites au chiffre historique de 35 %.',
+      ], s: ['zunh', 'wechsler', 'vonw', 'frisaldi', 'kienle'] },
       { t: 'h', x: 'Éthique' },
       { t: 'p', x: 'Pendant longtemps, donner un placebo à l’insu du patient supposait une forme de tromperie, ce qui heurte le respect de l’autonomie du patient et la confiance. Les placebos ouverts remettent en cause cette idée : l’effet peut exister sans tromperie.', s: ['blease'] },
       { t: 'p', x: 'Une analyse éthique de 2016 conclut que les placebos ouverts respectent les recommandations de l’American Medical Association pour l’usage des placebos. Elle note toutefois une certaine équivoque sur la façon dont les placebos fonctionnent, que les patients interrogés semblent accepter.', s: ['blease'] },
@@ -275,7 +279,7 @@ export const SECTIONS = [
         'L’**effet placebo** est une réponse du cerveau et du corps au contexte du soin : psychobiologique, pas « juste dans la tête ».',
         'Le **nocebo** est l’effet négatif d’attentes négatives.',
         'Il peut soulager des symptômes, notamment la douleur, les nausées et la fatigue. Il ne guérit pas une maladie.',
-        'Le système opioïde est impliqué : la naloxone peut annuler l’analgésie placebo.',
+        'Le système opioïde est impliqué : la naloxone peut annuler l’analgésie placebo, qui passe alors par les récepteurs μ, les mêmes que ceux de la morphine.',
         'La dopamine est libérée, par exemple chez des patients parkinsoniens.',
         'L’imagerie (603 personnes) montre de petits effets dans plusieurs régions : thalamus, insula, cortex somatosensoriel, ganglions de la base, cortex préfrontal.',
         'Conditionnement pavlovien et attentes se combinent. Cannabinoïdes, sérotonine et cervelet sont d’autres pistes.',
@@ -290,7 +294,7 @@ export const SECTIONS = [
         { n: '62 / 44 / 28 %', l: 'soulagement dans le côlon irritable : relation chaleureuse, placebo seul, liste d’attente (2008)' },
       ], s: ['zunh', 'vonw', 'wechsler', 'kap08'] },
       { t: 'h', x: 'Les sources à lire en priorité' },
-      { t: 'srcmain', ids: ['harvard', 'clevep', 'statp', 'finniss', 'wager15', 'zunh', 'vonw', 'hrob'] },
+      { t: 'srcmain', ids: ['harvard', 'clevep', 'statp', 'finniss', 'wager15', 'zunh', 'vonw', 'zubieta'] },
     ],
   },
 ];
